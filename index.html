@@ -1,277 +1,458 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="id">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-8CYCXR9XRQ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Our Tota — TotaBusiness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --panel: rgba(10,13,24,.78);
+    --panel-soft: rgba(10,13,24,.62);
+    --line: rgba(255,255,255,.22);
+    --ink:#ffffff;
+    --ink-dim: rgba(255,255,255,.82);
+    --ink-faint: rgba(255,255,255,.62);
+    --pink:#ff5f9e; --orange:#ffb35c; --sky:#39c2ff;
+    --grad: linear-gradient(90deg,#ff5f9e,#ffb35c,#39c2ff);
+    --cream:#FFF7E8; --cream2:#FFFDF6; --navy:#173A6B; --navy2:#0F2B52;
+    --yellow:#FFC531; --yellow-soft:#FFF3D6; --green:#22c55e; --green-d:#128C4A;
+    --wa:#25D366; --red:#e5484d; --amber:#f59e0b;
+    --card-line:#F0DFAE; --muted:#5B6B82;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Open Sans",system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.55}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea,a.btn{min-height:2.25rem}
+  h1,h2,h3,.pj{font-family:"Plus Jakarta Sans","Open Sans",sans-serif}
+  img{max-width:100%;display:block}
+  a{color:inherit}
 
-  gtag('config', 'G-8CYCXR9XRQ');
-</script>
-	
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  /* ===== Latar ikonik (sama seperti situs sekarang) ===== */
+  .bg{position:fixed;inset:0;z-index:-2;background:url(assets/Main1.jpeg) center/cover no-repeat #0b0e1a}
+  .bg-shade{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,8,18,.42),rgba(5,8,18,.55) 40%,rgba(5,8,18,.78))}
+  @media (prefers-color-scheme: light){ .bg-shade{background:linear-gradient(180deg,rgba(5,8,18,.38),rgba(5,8,18,.5) 40%,rgba(5,8,18,.74))} }
 
-    <title>Tota Business</title>
-    <link rel="icon" type="image/x-icon" href="img/LogoTSP.ico">
-<!--
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px 40px}
 
-Template 2097 Pop
+  /* ===== Hero ===== */
+  .hero{padding:34px 0 8px;text-align:center}
+  .hero h1{font-size:clamp(52px,9vw,92px);font-weight:800;letter-spacing:.5px;line-height:1.02;margin:14px 0 0;background:linear-gradient(92deg,#ffffff 20%,#ffd9e8 55%,#aee3ff 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 3px 14px rgba(0,0,0,.5))}
+  .title-accent{width:96px;height:6px;border-radius:999px;background:var(--grad);margin:12px auto 18px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  .subtitle{display:inline-block;max-width:640px;background:var(--panel-soft);border:1px solid var(--line);border-radius:16px;padding:14px 20px;font-size:16.5px;color:var(--ink);backdrop-filter:blur(6px)}
+  .subtitle b{color:#FFD9E8}
 
-https://www.tooplate.com/view/2097-pop
+  /* ===== Tab bar (pola MakMir-AI) ===== */
+  .tabbar{position:sticky;top:10px;z-index:50;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px auto 8px;max-width:980px}
+  .tabbar button,.tabbar a{flex:1 1 auto;min-width:104px;border:1.5px solid var(--line);background:rgba(16,20,36,.82);color:var(--ink);font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:14.5px;padding:10px 12px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;backdrop-filter:blur(8px);text-decoration:none}
+  .tabbar button svg,.tabbar a svg{width:17px;height:17px;flex:0 0 auto}
+  .tabbar button.active,.tabbar a.active{background:#fff;color:var(--navy2);border-color:#fff}
+  .tabbar button.admin-tab,.tabbar a.admin-tab{background:rgba(255,197,49,.18);border-color:rgba(255,197,49,.6);color:#FFE9A8}
+  .tabbar button.admin-tab.active,.tabbar a.admin-tab.active{background:var(--yellow);color:var(--navy2);border-color:var(--yellow)}
 
--->
-    <!-- load CSS -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap">  <!-- Google web font "Open Sans" -->
-    <link rel="stylesheet" href="css/bootstrap.min.css">                                  <!-- https://getbootstrap.com/ -->
-    <link rel="stylesheet" href="fontawesome/css/fontawesome-all.min.css">                <!-- https://fontawesome.com/ -->
-    <link rel="stylesheet" type="text/css" href="slick/slick.css"/>                       <!-- http://kenwheeler.github.io/slick/ -->
-    <link rel="stylesheet" type="text/css" href="slick/slick-theme.css"/>
-    <link rel="stylesheet" href="css/tooplate-style.css">                               <!-- Templatemo style -->
-    <script>document.documentElement.className="js";var supportsCssVars=function(){var e,t=document.createElement("style");return t.innerHTML="root: { --tmp-var: bold; }",document.head.appendChild(t),e=!!(window.CSS&&window.CSS.supports&&window.CSS.supports("font-weight","var(--tmp-var)")),t.parentNode.removeChild(t),e};supportsCssVars()||alert("Please view this in a modern browser such as latest version of Chrome or Microsoft Edge.");</script>
-  
+  .view{display:none;animation:fade .25s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){ .view{animation:none} html{scroll-behavior:auto} }
+
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;backdrop-filter:blur(10px)}
+  .kicker{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--orange)}
+  .h2{font-size:clamp(26px,4.4vw,38px);font-weight:800;line-height:1.15;margin:8px 0 10px}
+  .lead{color:var(--ink-dim);max-width:720px;margin:0 0 18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:15px;padding:12px 22px;border-radius:999px;text-decoration:none}
+  .btn-grad{background:var(--grad);color:#131022}
+  .btn-white{background:#fff;color:var(--navy2)}
+  .btn-ghost{background:transparent;color:#fff;border:1.5px solid var(--line)}
+  .btn-wa{background:var(--wa);color:#fff}
+  .btn svg{width:18px;height:18px}
+
+  /* ===== Tiles beranda (pola grid ikonik) ===== */
+  .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+  @media(min-width:760px){.tiles{grid-template-columns:repeat(3,1fr)}}
+  .tile{position:relative;text-decoration:none;border:1.5px solid var(--line);border-radius:20px;background:rgba(16,20,36,.66);backdrop-filter:blur(8px);padding:20px 16px 16px;cursor:pointer;text-align:left;color:#fff;width:100%;display:flex;flex-direction:column;gap:8px;min-height:172px;transition:transform .15s ease,border-color .15s ease}
+  .tile:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.55)}
+  .tile .tic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12)}
+  .tile .tic svg{width:24px;height:24px}
+  .tile b{font-family:"Plus Jakarta Sans",sans-serif;font-size:17.5px;line-height:1.25}
+  .tile span{font-size:13.5px;color:var(--ink-dim);line-height:1.45}
+  .tile .go{margin-top:auto;font-size:13px;font-weight:700;color:var(--sky)}
+  .tile.main{grid-column:span 2;background:linear-gradient(120deg,rgba(255,95,158,.34),rgba(57,194,255,.30)),rgba(16,20,36,.7);border-color:rgba(255,255,255,.45)}
+  @media(min-width:760px){.tile.main{grid-column:span 2}}
+  .tile .badge{position:absolute;top:12px;right:12px;background:var(--yellow);color:var(--navy2);font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;font-family:"Plus Jakarta Sans",sans-serif}
+  .tile .badge.new{background:var(--green);color:#fff}
+
+  /* ===== Tim / Member (foto tampil utuh, tidak terpotong) ===== */
+  .team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:6px}
+  @media(min-width:640px){.team-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:1024px){.team-grid{grid-template-columns:repeat(4,1fr)}}
+  .member-card{margin:0;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .member-photo{position:relative;display:block;width:100%;aspect-ratio:1/1;padding:0;border:none;background:#0d1120;cursor:zoom-in;overflow:hidden}
+  .member-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(16px) brightness(.5);transform:scale(1.25)}
+  .member-photo img{position:relative;width:100%;height:100%;object-fit:contain}
+  .member-photo:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
+  .photo-box{background:var(--cream2);color:var(--navy2);border-radius:18px;max-width:640px;width:100%;padding:16px;max-height:90vh;overflow:auto;text-align:center}
+  .photo-box img{width:100%;height:auto;max-height:72vh;object-fit:contain;border-radius:12px;background:#0d1120}
+  .photo-box p{color:var(--muted);font-size:14px;margin:12px 4px 4px}
+  .team-first{grid-template-columns:repeat(2,1fr);max-width:700px;margin-left:auto;margin-right:auto}
+  .team-more{margin-top:14px}
+  .more-btn{display:flex;margin:18px auto 0}
+  .more-chev{display:inline-block;transition:transform .2s ease}
+  .more-btn[aria-expanded="true"] .more-chev{transform:rotate(180deg)}
+  .videos{display:grid;gap:18px;justify-items:center}
+  @media(min-width:700px){.videos{grid-template-columns:1fr 1fr}}
+  .vid-card{margin:0;width:100%;max-width:330px}
+  .vid-card video{width:100%;aspect-ratio:9/16;max-height:500px;object-fit:contain;background:#000;border:1px solid var(--line);border-radius:16px;display:block}
+  .vid-card figcaption{padding:9px 4px 0;font-size:13.5px;color:var(--ink-dim);text-align:center}
+
+  .steps{display:grid;gap:12px;margin-top:16px}
+  @media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+  .step{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .step .n{width:30px;height:30px;border-radius:50%;background:var(--grad);color:#131022;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:"Plus Jakarta Sans",sans-serif;margin-bottom:8px}
+  .step b{font-family:"Plus Jakarta Sans",sans-serif;display:block;margin-bottom:4px}
+  .step p{margin:0;font-size:13.5px;color:var(--ink-dim)}
+
+  /* ===== Portofolio ===== */
+  .folio{display:grid;gap:16px}
+  @media(min-width:760px){.folio{grid-template-columns:1fr 1fr}}
+  .app-card{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .app-card .aic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff}
+  .app-card .aic svg{width:27px;height:27px}
+  .app-card h3{margin:2px 0 0;font-size:20px}
+  .app-card p{margin:0;color:var(--ink-dim);font-size:14.5px;flex:1}
+  .app-card .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:12px;font-weight:700;background:rgba(255,255,255,.12);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+  .svc{display:grid;gap:12px;margin:18px 0}
+  @media(min-width:760px){.svc{grid-template-columns:repeat(3,1fr)}}
+  .svc div{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:15px}
+  .svc b{font-family:"Plus Jakarta Sans",sans-serif;display:block;margin-bottom:4px}
+  .svc p{margin:0;font-size:13.5px;color:var(--ink-dim)}
+
+  /* ===== Detail bisnis ===== */
+  .hero-img{border-radius:18px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px;position:relative}
+  .hero-img img{width:100%;height:300px;object-fit:cover}
+  .hero-img .cap{position:absolute;left:12px;bottom:12px;background:rgba(5,8,18,.72);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:12.5px}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .fact{background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600}
+  .feat{display:grid;gap:12px;margin-top:14px}
+  @media(min-width:760px){.feat{grid-template-columns:1fr 1fr}}
+  .feat div{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:15px}
+  .feat b{font-family:"Plus Jakarta Sans",sans-serif;display:block;margin-bottom:3px}
+  .feat p{margin:0;font-size:13.5px;color:var(--ink-dim)}
+  .dish{display:grid;gap:14px;margin-top:16px}
+  @media(min-width:640px){.dish{grid-template-columns:1fr 1fr}}
+  .dish figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .dish img{width:100%;height:230px;object-fit:cover}
+  .dish figcaption{padding:10px 14px;background:rgba(255,255,255,.07);font-size:13.5px;color:var(--ink-dim)}
+  .price-card{background:linear-gradient(120deg,rgba(57,194,255,.28),rgba(255,95,158,.22)),rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.4);border-radius:18px;padding:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin:16px 0}
+  .price-card .rp{font-family:"Plus Jakarta Sans",sans-serif;font-size:34px;font-weight:800;line-height:1}
+  .price-card small{color:var(--ink-dim);display:block;margin-top:5px;font-size:13.5px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .brand-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:2px 0 14px}
+  .brand-row img{width:88px;height:88px;border-radius:50%;border:2px solid var(--line);object-fit:cover;background:#000;flex:0 0 auto}
+  .brand-row p{margin:0;color:var(--ink-dim);font-size:14px;max-width:440px}
+  .real-photo{margin:0 0 18px;border-radius:16px;overflow:hidden;border:1px solid var(--line);max-width:520px}
+  .real-photo img{width:100%;height:auto}
+  .real-photo figcaption{padding:10px 14px;background:rgba(255,255,255,.07);font-size:13.5px;color:var(--ink-dim)}
+  .rent-box{background:linear-gradient(120deg,rgba(255,197,49,.18),rgba(255,95,158,.12)),rgba(255,255,255,.05);border:1.5px solid rgba(255,197,49,.55);border-radius:18px;padding:20px;margin:20px 0 4px}
+  .biz-form-wrap{scroll-margin-top:84px}
+  form.biz-form.flash{outline:3px solid rgba(255,197,49,.75);outline-offset:6px;border-radius:12px}
+  .monitor{display:grid;gap:10px;margin-top:14px}
+  @media(min-width:760px){.monitor{grid-template-columns:repeat(4,1fr)}}
+  .monitor div{background:rgba(20,40,26,.55);border:1px solid rgba(120,255,170,.35);border-radius:14px;padding:14px;text-align:center}
+  .monitor b{font-family:"Plus Jakarta Sans",sans-serif;display:block;font-size:15px}
+  .monitor span{font-size:12.5px;color:var(--ink-dim)}
+
+  /* ===== Panel terang ala MakMir (Form & Admin) ===== */
+  .light{background:var(--cream);color:var(--navy2);border-radius:var(--radius);padding:26px;border:2px solid var(--card-line)}
+  .light .kicker{color:#E86A17}
+  .light .h2{color:var(--navy2)}
+  .light .lead{color:var(--muted)}
+  .form-grid{display:grid;gap:18px}
+  .fld label{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:15px;color:var(--navy2);margin-bottom:7px}
+  .req{background:#FFE1E1;color:#B42318;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:2px;margin-left:6px}
+  .opt{background:#E7F6EC;color:var(--green-d);font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:2px;margin-left:6px}
+  .fld input[type=text],.fld input[type=tel],.fld input[type=date],.fld input[type=number],.fld select,.fld textarea{width:100%;border:2px solid var(--card-line);border-radius:12px;background:#fff;padding:12px 14px;font-size:15.5px;font-family:inherit;color:var(--navy2)}
+  .fld textarea{resize:vertical;min-height:110px}
+  .fld input:focus,.fld select:focus,.fld textarea:focus{outline:3px solid rgba(255,197,49,.55);border-color:var(--yellow)}
+  .hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+  .radio-cards{display:grid;gap:10px}
+  @media(min-width:640px){.radio-cards{grid-template-columns:1fr 1fr}}
+  .radio-cards label{display:flex;gap:11px;align-items:flex-start;border:2px solid var(--card-line);background:#fff;border-radius:14px;padding:13px 14px;cursor:pointer;font-family:inherit;font-weight:400;margin:0}
+  .radio-cards label:has(input:checked){border-color:var(--navy);background:var(--yellow-soft)}
+  .radio-cards input{margin-top:3px;width:19px;height:19px;accent-color:var(--navy);flex:0 0 auto}
+  .radio-cards b{font-family:"Plus Jakarta Sans",sans-serif;display:block;font-size:15px}
+  .radio-cards span{font-size:13px;color:var(--muted);display:block;line-height:1.45}
+  .summary{background:#fff;border:2px dashed #E8A33D;border-radius:14px;padding:16px 18px;white-space:pre-wrap;font-size:14.5px;line-height:1.65;color:var(--navy2);word-break:break-word}
+  .val-msg{display:none;background:#FFE1E1;border:1.5px solid #F3B3AE;color:#8C1D12;border-radius:12px;padding:11px 14px;font-size:14px;font-weight:600}
+  .val-msg.show{display:block}
+  .ok-msg{display:none;background:#E7F6EC;border:1.5px solid #9ADBB2;color:#14532D;border-radius:12px;padding:12px 14px;font-size:14.5px;font-weight:600}
+  .ok-msg.show{display:block}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-yellow{background:var(--yellow);color:var(--navy2)}
+  .btn-send{width:100%;font-size:16.5px;padding:15px}
+  .mini-link{background:none;border:none;color:var(--navy);font-weight:700;text-decoration:underline;cursor:pointer;font-size:13.5px;padding:6px}
+
+  /* ===== Admin (pola MakMir-AI) ===== */
+  .admin-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .admin-head h2{margin:0;font-size:22px;color:var(--navy2)}
+  .admin-head p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+  .admin-tabs{display:flex;gap:8px;margin-bottom:16px}
+  .admin-tabs button{flex:1;border:2px solid var(--card-line);background:#fff;color:var(--navy2);font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:15px;border-radius:12px;padding:11px;cursor:pointer}
+  .admin-tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+  .stat{background:#fff;border:2px solid var(--card-line);border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;width:100%;font-family:inherit}
+  .stat b{display:block;font-size:24px;font-family:"Plus Jakarta Sans",sans-serif;color:var(--navy2);line-height:1.1}
+  .stat span{font-size:12.5px;font-weight:700;color:var(--muted)}
+  .stat.active{background:#B9E7C9;border-color:var(--green-d)}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .toolbar input{flex:1;min-width:180px;border:2px solid var(--card-line);border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit;background:#fff;color:var(--navy2)}
+  .save-flash{font-size:13px;font-weight:700;color:var(--green-d);min-height:20px}
+  .order-card{background:#fff;border:2px solid var(--card-line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+  .order-head{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:15px 16px;font-family:inherit;color:var(--navy2);display:block}
+  .order-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .order-name{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:17px}
+  .order-time{font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .order-meta{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+  .order-total{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:16.5px;margin-top:5px}
+  .order-total small{font-weight:600;color:var(--muted)}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .badge-s{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+  .b-baru{background:#DBEAFE;color:#1D4ED8}.b-review{background:#FEF3C7;color:#92400E}.b-selesai{background:#DCFCE7;color:#166534}
+  .b-belum{background:#FEE2E2;color:#991B1B}.b-dp{background:#FEF3C7;color:#92400E}.b-lunas{background:#DCFCE7;color:#166534}
+  .chev{display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-top:8px}
+  .order-body{border-top:1.5px dashed var(--card-line);padding:16px}
+  .ctrl-grid{display:grid;gap:10px}
+  @media(min-width:640px){.ctrl-grid{grid-template-columns:1fr 1fr}}
+  .ctrl label{display:block;font-size:13px;font-weight:800;font-family:"Plus Jakarta Sans",sans-serif;margin-bottom:5px}
+  .ctrl select{width:100%;border:2px solid var(--card-line);border-radius:10px;padding:10px;font-size:14.5px;font-family:inherit;background:#fff;color:var(--navy2)}
+  .fields{display:grid;gap:10px;margin-top:14px}
+  @media(min-width:640px){.fields{grid-template-columns:1fr 1fr}}
+  .field label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+  .field div{font-size:14.5px;margin-top:2px;word-break:break-word}
+  .field.full{grid-column:1/-1}
+  .field .long{white-space:pre-wrap;background:var(--cream);border:1.5px dashed var(--card-line);border-radius:10px;padding:10px 12px}
+  .actions{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+  .inv-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .inv-note{font-size:12.5px;color:var(--muted)}
+  .btn-delete{background:#fff;border:2px solid #F3B3AE;color:#B42318;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;border-radius:999px;padding:11px;cursor:pointer;font-size:14.5px}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .empty{background:#fff;border:2px dashed var(--card-line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted);font-weight:600}
+  .pay-cards{display:grid;gap:10px}
+  @media(min-width:760px){.pay-cards{grid-template-columns:repeat(3,1fr)}}
+  .pay-card{background:#fff;border:2px solid var(--card-line);border-radius:14px;padding:16px}
+  .pay-card b{font-family:"Plus Jakarta Sans",sans-serif;font-size:21px;display:block;color:var(--navy2)}
+  .pay-card span{font-size:13px;color:var(--muted)}
+  .bar-row{display:grid;grid-template-columns:86px 1fr 92px;gap:10px;align-items:center;font-size:13px;margin-top:9px;color:var(--navy2)}
+  .bar-track{background:#F3E9CF;border-radius:999px;height:20px;overflow:hidden}
+  .bar-fill{height:100%;background:linear-gradient(90deg,var(--yellow),#E8A33D);border-radius:999px;min-width:2px}
+  table.pay{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:12px;overflow:hidden}
+  table.pay th,table.pay td{padding:9px 10px;border-bottom:1px solid #F1E7C8;text-align:left;color:var(--navy2)}
+  table.pay th{background:var(--yellow-soft);font-family:"Plus Jakarta Sans",sans-serif}
+  table.pay td.num,table.pay th.num{text-align:right}
+  .note-sm{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.55}
+
+  /* ===== Modal & toast ===== */
+  .modal{position:fixed;inset:0;background:rgba(5,8,18,.72);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+  .modal.show{display:flex}
+  .modal-box{background:var(--cream2);color:var(--navy2);border-radius:18px;max-width:520px;width:100%;padding:24px;max-height:88vh;overflow:auto}
+  .modal-box h3{margin:0 0 8px;font-size:19px}
+  .modal-box p{color:var(--muted);font-size:14.5px}
+  .modal-row{display:flex;gap:9px;margin-top:16px}
+  .modal-row .btn{flex:1}
+  .btn-danger{background:var(--red);color:#fff}
+  .inv-doc{background:#fff;border:2px solid var(--card-line);border-radius:12px;padding:18px;font-size:14px;line-height:1.7;white-space:pre-wrap;word-break:break-word;color:var(--navy2)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--navy2);color:#fff;font-weight:700;font-size:14.5px;padding:12px 22px;border-radius:999px;z-index:120;transition:transform .25s ease;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:92vw;text-align:center}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+
+  footer{text-align:center;padding:26px 0 6px}
+  footer span{background:rgba(5,8,18,.6);border:1px solid var(--line);padding:9px 22px;border-radius:999px;font-size:13.5px;display:inline-block}
+  .hidden{display:none !important}
+  @media(max-width:560px){
+    .panel,.light{padding:19px}
+    .stats{grid-template-columns:repeat(4,1fr)}
+    .stat b{font-size:19px}.stat span{font-size:11px}
+    .hero-img img{height:210px}
+    .tabbar{gap:6px;top:6px}
+    .tabbar button,.tabbar a{min-width:0;flex:1 1 30%;font-size:12.5px;padding:9px 6px}
+    .subtitle{font-size:15px;padding:12px 16px}
+    .bar-row{grid-template-columns:62px 1fr 76px;gap:7px;font-size:12px}
+    .vid-card{max-width:300px}
+  }
+
+  /* ===== Produksi: status halaman admin ===== */
+  .state-box{text-align:center;padding:34px 20px}
+  .state-box h2{color:var(--navy2);margin:10px 0 6px;font-size:22px}
+  .state-box p{color:var(--muted);max-width:460px;margin:0 auto}
+  .spinner{width:42px;height:42px;border-radius:50%;border:4px solid var(--card-line);border-top-color:var(--navy);margin:0 auto 6px;animation:spin .9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .device-box{background:#fff;border:2px dashed #E8A33D;border-radius:14px;padding:16px;margin:16px auto 10px;max-width:460px}
+  .device-label{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+  .device-id{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16.5px;font-weight:700;word-break:break-all;margin-top:4px;color:var(--navy2)}
+  .copy-ok{font-size:13px;color:var(--green-d);font-weight:700;min-height:18px;margin-top:6px}
+  .state-box .btn{margin-left:auto;margin-right:auto}
+  .btn-block{width:100%;max-width:460px;display:flex}
+</style>
 </head>
-
 <body>
-    <div id="tm-bg"></div>
-    <div id="tm-wrap">
-        <div class="tm-main-content">
-            <div class="container tm-site-header-container">
-                <div class="row">
-                    <div class="col-sm-12 col-md-6 col-lg-6 col-md-col-xl-6 mb-md-0 mb-sm-4 mb-4 tm-site-header-col">
-                        <div class="tm-site-header">
-                            <h1 class="mb-4 tm-main-title">Our Tota</h1>
-                            <div class="tm-title-accent"></div>
-                            <p class="txt-type1">Melayani dengan sepenuh hati — lezatnya kuliner &amp; restoran, segarnya wisata kolam renang, dan praktisnya layanan IT, semua dalam satu tempat.</p>        
-                        </div>                        
-                    </div>
-                    <div class="col-sm-12 col-md-6 col-lg-6 col-xl-6">
-                        <div class="content">
-                            <div class="grid">
-                                <div class="grid__item" id="home-link">
-                                    <div class="product">
-                                        <div class="tm-nav-link">						  
-											<i class="fas fa-phone-volume fa-3x tm-nav-icon"></i>
-                                            <span class="tm-nav-text">Reservasi</span>
-                                            <div class="product__bg"></div>        
-                                        </div>                                    
-                                        <div class="product__description">
-                                            <div class="pt-sm-4 pb-sm-4 pl-sm-5 pr-sm-5 pt-2 pb-2 pl-3 pr-3">
-                                                <div class="row mb-3">
-                                                    <div class="col-12">
-                                                        <h2 class="tm-page-title">Reservasi</h2>        
-                                                    </div>
-                                                </div>
-                                                <div class="row mb-4">
-                                                    <div class="col-12">
-                                                        <p>Reservasi Ulangtahun atau Arisan via WhatsApp :</p>
-														<p>Admin JP : +81 80-4213-6777</p>
-														<a aria-label="Chat on WhatsApp Admin JP" href="https://wa.me/818042136777?text="> <img src="Tota-img/Tota-wa.png" style="width:200px;height:40px;padding-left:10px;"> </a>
-														<p>Admin ID : +62 813-9802-0968</p>
-														<a aria-label="Chat on WhatsApp Admin ID" href="https://wa.me/6281398020968?text="> <img src="Tota-img/Tota-wa.png" style="width:200px;height:40px;padding-left:10px;"> </a>
-														<p></p>
-														<p>Reservasi via Instagram Tota Cafe Resto :</p>
-														<a href="https://www.instagram.com/tota_caferesto/"><img src="Tota-img/Tota-ig2.png" style="width:70px;height:60px;border-radius:10px 10px;padding-left:0px;"> </a>
-														<a href="https://www.instagram.com/tota_caferesto/">@tota_caferesto</a>
-														<p>Reservasi via Link Google Maps :</p>
-														<a href="https://goo.gl/maps/7PivqmcxytUTyKHk8"><img src="Tota-img/Tota-maps.png" style="width:200px;height:50px;border-radius:10px 10px;padding-left:5px;"> </a>
-													</div>
-                                                </div>
-                                            </div>                                            
-										</div>
-                                    </div>
-                                </div>
- 
-                                <div class="grid__item" id="team-link">
-                                    <div class="product">
-                                        <div class="tm-nav-link">
-                                            <i class="fas fa-users fa-3x tm-nav-icon"></i>
-                                            <span class="tm-nav-text">Our Team</span>
-                                            <div class="product__bg"></div>            
-                                        </div>                                     
-                                        <div class="product__description">
-                                            <div class="p-sm-4 p-2">
-                                                <div class="row mb-3">
-                                                    <div class="col-12">
-                                                        <h2 class="tm-page-title">Tota Team Member</h2>        
-                                                    </div>
-                                                </div>
+<div class="bg" aria-hidden="true"></div>
+<div class="bg-shade" aria-hidden="true"></div>
 
-                                                <div class="row">
-                                                    <div class="col-12">
-                                                        <div class="p-sm-4 p-2 tm-img-container">
-                                                            <div class="tm-img-slider" id="tmImgSlider">
-                                                              <a href="#" class="tm-slider-img-link"><img src="Tota-Crew/C-7.webp" alt="Image 1" class="img-fluid tm-slider-img"></a>															
-                                                              <a href="#" class="tm-slider-img-link"><img src="Tota-Crew/C-8.webp" alt="Image 2" class="img-fluid tm-slider-img"></a>
-                                                              <a href="#" class="tm-slider-img-link"><img src="Tota-Crew/C-3.webp" alt="Image 3" class="img-fluid tm-slider-img"></a>
-                                                              <a href="#" class="tm-slider-img-link"><img src="Tota-Crew/C-4.webp" alt="Image 4" class="img-fluid tm-slider-img"></a>
-                                                              <a href="#" class="tm-slider-img-link"><img src="Tota-Crew/C-2.webp" alt="Image 5" class="img-fluid tm-slider-img"></a>               
-															  <a href="#" class="tm-slider-img-link"><img src="Tota-Crew/C-1.webp" alt="Image 7" class="img-fluid tm-slider-img"></a>
-															  <a href="#" class="tm-slider-img-link"><img src="Tota-Crew/C-6.webp" alt="Image 8" class="img-fluid tm-slider-img"></a>
-                                                            </div>
-                                                        </div>  
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="grid__item">
-                                    <div class="product">
-                                        <div class="tm-nav-link">
-											<img class="img-type1" src="Tota-img/LogoTCR.webp">
-                                            <span class="tm-nav-text">Tota Cafe & Resto</span>
-                                            <div class="product__bg"></div>             
-                                        </div>                                                                 
-                                        <div class="product__description">
-                                            <div class="p-sm-4 p-2">
-                                                <div class="row mb-3">
-                                                    <div class="col-12">
-                                                        <h2 class="tm-page-title">Tota Cafe & Resto</h2>        
-                                                    </div>
-                                                </div>
-                                                <div class="row mb-3">
-                                                    <div class="col-12">
-                                                        <p>Tota Cafe & Resto berdiri sejak 07/2022. Menyediakan masakan Asian (Halal). </p>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-12">
-                                                        <div class="p-sm-4 p-2 tm-img-container">
-                                                            <div class="tm-img-slider" id="tmImgSlider">
-                                                              <a href="#" class="tm-slider-img-link"><img src="Tota-TCR/TCR-1.GIF" alt="Image 1" class="img-fluid tm-slider-img"></a>
-                                                              <a href="#" class="tm-slider-img-link"><img src="Tota-TCR/TCR-2.GIF" alt="Image 2" class="img-fluid tm-slider-img"></a>
-                                                              <a href="#" class="tm-slider-img-link"><img src="Tota-TCR/TCR-3.GIF" alt="Image 3" class="img-fluid tm-slider-img"></a>
-                                                              <a href="#" class="tm-slider-img-link"><img src="Tota-TCR/TCR-4.GIF" alt="Image 4" class="img-fluid tm-slider-img"></a>
-                                                              <a href="#" class="tm-slider-img-link"><img src="Tota-TCR/TCR5.webp" alt="Image 5" class="img-fluid tm-slider-img"></a>
-                                                              <a href="#" class="tm-slider-img-link"><img src="Tota-TCR/TCR6.webp" alt="Image 6" class="img-fluid tm-slider-img"></a>
-                                                            </div>
-                                                        </div>  
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>       
-                                    </div>
-                                </div>
-								
-								<div class="grid__item">
-								
-                                    <div class="product">
-                                        <div class="tm-nav-link">
-											<img class="img-type1" src="Tota-img/LogoTSP.webp">
-                                            <span class="tm-nav-text">Tota Swimming Pool</span>
-                                            <div class="product__bg"></div>             
-                                        </div>                                                                 
-                                        <div class="product__description">
-                                            <div class="p-sm-4 p-2">
-                                                <div class="row mb-3">
-                                                    <div class="col-12">
-                                                        <h2 class="tm-page-title">Tota Swimming Pool</h2>        
-                                                    </div>
-                                                </div>
-                                                <div class="row mb-3">
-                                                    <div class="col-12">
-                                                        <p>Tota Swimming Pool berdiri 05/2023.Tiket Masuk 40K IDR Include Snack & Minuman Ringan.</p>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-12">
-                                                        <div class="p-sm-4 p-2 tm-img-container">
-                                                            <div class="tm-img-slider" id="tmImgSlider">
-                                                              <a href="#" class="tm-slider-img-link"><img src="Tota-TSP/TSP-1.webp" alt="Image 1" class="img-fluid tm-slider-img"></a>
-                                                              <a href="#" class="tm-slider-img-link"><img src="Tota-TSP/TSP-2.webp" alt="Image 2" class="img-fluid tm-slider-img"></a>
-                                                              <a href="#" class="tm-slider-img-link"><img src="Tota-TSP/TSP-3.webp" alt="Image 3" class="img-fluid tm-slider-img"></a>
-                                                              <a href="#" class="tm-slider-img-link"><img src="Tota-TSP/TSP-4.webp" alt="Image 4" class="img-fluid tm-slider-img"></a>
-                                                              <a href="#" class="tm-slider-img-link"><img src="Tota-TSP/TSP-5.webp" alt="Image 5" class="img-fluid tm-slider-img"></a>
-                                                              <a href="#" class="tm-slider-img-link"><img src="Tota-TSP/TSP-6.webp" alt="Image 6" class="img-fluid tm-slider-img"></a>
-                                                            </div>
-                                                        </div>  
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>       
-                                    </div>
-                                </div>
-								
-								<div class="grid__item" data-external-link="https://ourtota.github.io/Prompt3D-AI/">
-                                    <div class="product">
-                                        <a href="https://ourtota.github.io/Prompt3D-AI/" style="text-decoration:none;color:inherit;">
-                                        <div class="tm-nav-link">
-											<img class="img-type1" src="Tota-img/hasian-laptop.gif" alt="Prompt3D-AI" style="border-radius:50%;opacity:1;">
-                                            <span class="tm-nav-text">Prompt3D-AI<br><span style="font-size:9px;font-weight:normal;">(Ide Prompt Video 3D AI)</span></span>
-                                            <div class="product__bg"></div>
-                                        </div>
-                                        </a>
-                                    </div>
-                                </div>
-								
-								<div class="grid__item" data-external-link="https://ourtota.github.io/Daily-Japan/">
-                                    <div class="product">
-                                        <a href="https://ourtota.github.io/Daily-Japan/" style="text-decoration:none;color:inherit;">
-                                        <div class="tm-nav-link">
-											<img class="img-type1" src="Tota-img/hasian.gif" alt="Daily-Japan" style="border-radius:50%;opacity:1;">
-                                            <span class="tm-nav-text">Daily-Japan<br><span style="font-size:9px;font-weight:normal;">(Belajar Bahasa Jepang Apps)</span></span>
-                                            <div class="product__bg"></div>
-                                        </div>
-                                        </a>
-                                    </div>
-                                </div>
-														</div> 
-                        </div>                       
-                    </div>
-                </div>                
-            </div>
-            <footer>
-                <p class="small tm-copyright-text">Copyright &copy; <span class="tm-current-year">2020</span> OurTota.
-            </footer>
-        </div> <!-- .tm-main-content -->  
+<div class="wrap">
+<header class="hero">
+    <h1>Our Tota</h1>
+    <div class="title-accent" aria-hidden="true"></div>
+    <p class="subtitle">Melayani dengan sepenuh hati — kini <b>jasa pembuatan aplikasi</b> menjadi layanan utama kami, berdampingan dengan lezatnya kuliner &amp; restoran, segarnya wisata kolam renang. Semua dalam satu tempat.</p>
+  </header>
+<!-- ===== NAV ===== -->
+  <nav class="tabbar" aria-label="Navigasi utama">
+    <a href="index.html" class="active" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Beranda</a>
+    <a href="aplikasi.html" data-nav="aplikasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Jasa Aplikasi</a>
+    <a href="cafe.html" data-nav="cafe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M6 3v18M20 3c-2 0-3 2.5-3 5 0 2 1 3 3 3v10"/></svg>Café &amp; Resto</a>
+    <a href="pool.html" data-nav="pool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16c2 0 2 1.5 4 1.5S8 16 10 16s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5"/><path d="M2 20c2 0 2 1.5 4 1.5S8 20 10 20s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5"/><path d="M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 1 4 0M8 9h8M8 12h8"/></svg>Kolam Renang</a>
+    <a href="admin.html" class="admin-tab" data-nav="admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Admin</a>
+  </nav>
+<section class="view active" id="view-home">
+    <div class="tiles">
+      <a class="tile main" href="aplikasi.html">
+        <span class="badge">BISNIS UTAMA</span>
+        <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+        <b>Jasa Pembuatan Aplikasi</b>
+        <span>Web app custom untuk bisnis, keuangan, belajar, dan konten — dikerjakan dari brief kamu, dicek kualitasnya, dan siap dipakai dari HP. Lihat portofolio aplikasi yang sudah live.</span>
+        <span class="go">Lihat layanan &amp; portofolio →</span>
+      </a>
+      <a class="tile" href="cafe.html">
+        <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M6 3v18M20 3c-2 0-3 2.5-3 5 0 2 1 3 3 3v10"/></svg></span>
+        <b>Tota Cafe &amp; Resto</b>
+        <span>Masakan Asian halal sejak 2022 — “Your Personal Taste”. Cocok untuk makan keluarga, ulang tahun, dan arisan — tersedia juga opsi sewa tempat usaha 5 tahun.</span>
+        <span class="go">Lihat detail →</span>
+      </a>
+      <a class="tile" href="pool.html">
+        <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16c2 0 2 1.5 4 1.5S8 16 10 16s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5"/><path d="M2 20c2 0 2 1.5 4 1.5S8 20 10 20s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5"/><path d="M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 1 4 0M8 9h8M8 12h8"/></svg></span>
+        <b>Tota Swimming Pool</b>
+        <span>Tiket masuk Rp40.000 sudah termasuk snack &amp; minuman ringan. Segar untuk keluarga dan rombongan.</span>
+        <span class="go">Lihat detail →</span>
+      </a>
     </div>
-    <!-- load JS -->
-    <script src="js/jquery-3.2.1.slim.min.js"></script>         <!-- https://jquery.com/ -->    
-    <script src="slick/slick.min.js"></script>                  <!-- http://kenwheeler.github.io/slick/ -->  
-    <script src="js/anime.min.js"></script>                     <!-- http://animejs.com/ -->
-    <script src="js/main.js"></script>  
-    <script>      																
-		var timeoutID = null;
-																	
-		function findMember(str) {
-			document.getElementById("fieldname").innerHTML = str;
-		}
-		$('#Amount1').keyup(function(e){
-			clearTimeout(timeoutID);
-			timeoutID = setTimeout(findMember.bind(undefined, e.target.value), 500);
-		});
 
-        function setupFooter() {
-            var pageHeight = $('.tm-site-header-container').height() + $('footer').height() + 100;
+    <div class="panel" style="margin-top:16px">
+      <span class="kicker">Our Team</span>
+      <h2 class="h2">Tota Team Member</h2>
+      <p class="lead">Orang-orang di balik Our Tota — tim yang melayani kamu di café, kolam renang, dan layanan kami lainnya.</p>
+      <div class="team-grid team-first">
+        <figure class="member-card">
+          <button type="button" class="member-photo" data-full="assets/member-C-7.webp" aria-label="Lihat foto lebih besar: potret anggota tim Tota berjas rapi">
+            <span class="member-bg" style="background-image:url('assets/member-C-7.webp')" aria-hidden="true"></span>
+            <img src="assets/member-C-7.webp" alt="Potret anggota tim Tota berjas abu-abu rapi sambil tersenyum" loading="lazy" />
+          </button>
+        </figure>
+        <figure class="member-card">
+          <button type="button" class="member-photo" data-full="assets/member-C-8.webp" aria-label="Lihat foto lebih besar: potret anggota tim Tota berblazer hitam">
+            <span class="member-bg" style="background-image:url('assets/member-C-8.webp')" aria-hidden="true"></span>
+            <img src="assets/member-C-8.webp" alt="Potret anggota tim Tota berblazer dan rok hitam dengan latar putih" loading="lazy" />
+          </button>
+        </figure>
+      </div>
+      <div class="team-grid team-more hidden" id="teamMore">
+        <figure class="member-card">
+          <button type="button" class="member-photo" data-full="assets/member-C-3.webp" aria-label="Lihat foto lebih besar: foto bersama tim di depan mural Tota Cafe dan Resto">
+            <span class="member-bg" style="background-image:url('assets/member-C-3.webp')" aria-hidden="true"></span>
+            <img src="assets/member-C-3.webp" alt="Foto bersama tujuh anggota tim Tota berseragam hitam di depan mural Tota Cafe &amp; Resto" loading="lazy" />
+          </button>
+        </figure>
+        <figure class="member-card">
+          <button type="button" class="member-photo" data-full="assets/member-C-4.webp" aria-label="Lihat foto lebih besar: enam anggota tim Tota berseragam hitam">
+            <span class="member-bg" style="background-image:url('assets/member-C-4.webp')" aria-hidden="true"></span>
+            <img src="assets/member-C-4.webp" alt="Enam anggota tim Tota berseragam hitam berdiri berjajar dengan tangan terlipat" loading="lazy" />
+          </button>
+        </figure>
+        <figure class="member-card">
+          <button type="button" class="member-photo" data-full="assets/member-C-2.webp" aria-label="Lihat foto lebih besar: tim dapur dan layanan memakai apron di area café">
+            <span class="member-bg" style="background-image:url('assets/member-C-2.webp')" aria-hidden="true"></span>
+            <img src="assets/member-C-2.webp" alt="Enam anggota tim Tota memakai apron oranye dan biru berdiri di area Tota Cafe &amp; Resto" loading="lazy" />
+          </button>
+        </figure>
+        <figure class="member-card">
+          <button type="button" class="member-photo" data-full="assets/member-C-1.webp" aria-label="Lihat foto lebih besar: foto bersama tim di pintu masuk café pada malam hari">
+            <span class="member-bg" style="background-image:url('assets/member-C-1.webp')" aria-hidden="true"></span>
+            <img src="assets/member-C-1.webp" alt="Foto bersama tim Tota berpose tanda hati di pintu masuk café pada malam hari, duduk di atas dadu besar" loading="lazy" />
+          </button>
+        </figure>
+        <figure class="member-card">
+          <button type="button" class="member-photo" data-full="assets/member-C-6.webp" aria-label="Lihat foto lebih besar: anggota tim Tota berjas sedang bekerja dengan laptop">
+            <span class="member-bg" style="background-image:url('assets/member-C-6.webp')" aria-hidden="true"></span>
+            <img src="assets/member-C-6.webp" alt="Anggota tim Tota berjas hitam sedang bekerja dengan laptop di dalam café" loading="lazy" />
+          </button>
+        </figure>
+      </div>
+      <button type="button" class="btn btn-ghost more-btn" id="btnTeamMore" aria-expanded="false" aria-controls="teamMore">Lihat Semua Foto <span class="more-chev" aria-hidden="true">▾</span></button>
+    </div>
+  </section>
+<footer><span>Copyright © 2026 OurTota.</span></footer>
+</div>
+<div class="modal" id="photoModal" role="dialog" aria-modal="true" aria-label="Foto anggota tim ukuran penuh">
+  <div class="photo-box">
+    <div id="photoSlot"></div>
+    <div class="modal-row">
+      <button type="button" class="btn btn-navy" id="btnPhotoClose">Tutup</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+  "use strict";
 
-            var main = $('.tm-main-content');
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function fmtRp(n){ n = Number(n)||0; return "Rp" + n.toLocaleString("id-ID"); }
+  function toNum(v){ var n = parseFloat(String(v==null?"":v).replace(/[^\d.-]/g,"")); return isNaN(n)?0:n; }
+  var toastTimer = null;
+  function toast(msg){
+    var el = $("toast"); if (!el) return;
+    el.textContent = msg; el.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+  }
 
-            if($(window).height() < pageHeight) {
-                main.addClass('tm-footer-relative');
-            }
-            else {
-                main.removeClass('tm-footer-relative');   
-            }
-        }
+  /* ---------- Foto member: lihat ukuran penuh ---------- */
+  document.querySelectorAll(".member-photo").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var img = btn.querySelector("img");
+      var full = $("photoFull");
+      if (!full){
+        full = document.createElement("img");
+        full.id = "photoFull";
+        $("photoSlot").appendChild(full);
+      }
+      full.src = btn.getAttribute("data-full") || (img ? img.getAttribute("src") : "");
+      full.alt = img ? img.getAttribute("alt") : "";
+      $("photoModal").classList.add("show");
+    });
+  });
+  $("btnPhotoClose").addEventListener("click", function(){ $("photoModal").classList.remove("show"); });
+  document.querySelectorAll(".modal").forEach(function(m){
+    m.addEventListener("click", function(e){ if (e.target === m) m.classList.remove("show"); });
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") document.querySelectorAll(".modal.show").forEach(function(m){ m.classList.remove("show"); });
+  });
 
-        /* DOM is ready
-        ------------------------------------------------*/
-        $(function(){
-
-            setupFooter();
-
-            $(window).resize(function(){
-                setupFooter();
-            });
-
-            $('.tm-current-year').text(new Date().getFullYear());  // Update year in copyright           
-        });
-
-    </script>             
-
+  /* ---------- Tombol Lihat Semua Foto ---------- */
+  var btnTeamMore = $("btnTeamMore");
+  if (btnTeamMore){
+    btnTeamMore.addEventListener("click", function(){
+      var more = $("teamMore");
+      if (!more) return;
+      var nowHidden = more.classList.toggle("hidden");
+      btnTeamMore.setAttribute("aria-expanded", nowHidden ? "false" : "true");
+      btnTeamMore.firstChild.textContent = nowHidden ? "Lihat Semua Foto " : "Lihat Lebih Sedikit ";
+    });
+  }
+})();
+</script>
 </body>
 </html>
